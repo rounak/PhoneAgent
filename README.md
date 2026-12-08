@@ -68,17 +68,37 @@ The bridge supports both:
 - iOS simulator or physical iPhone (Developer setup)
 - Android emulator or physical Android device (USB debugging or wireless debugging)
 
-## Quick Start (In-App iPhone Agent)
+## Quick Start (iOS)
 
-1. Open `/Users/rounak/Developer/PhoneAgent-cli/PhoneAgent.xcodeproj` in Xcode.
-2. Run the `PhoneAgent` scheme on an iPhone/simulator.
-3. Enter OpenAI API key when prompted.
-4. Submit tasks via keyboard or microphone.
+On a Mac with Xcode and an iOS Simulator runtime installed, clone the repo and enter its root:
 
-## Quick Start (AI Agents)
+```bash
+git clone https://github.com/rounak/PhoneAgent.git
+cd PhoneAgent
+```
 
-For Codex/OpenClaw usage, use the skill docs:
-- [`.agents/skills/phoneagent/`](./.agents/skills/phoneagent/)
+### In-app iPhone agent
+
+1. Open `PhoneAgent.xcodeproj` from the clone in Xcode.
+2. Select the `PhoneAgent` scheme and an iOS Simulator. For a physical iPhone, configure signing and enable Developer Mode first.
+3. In [`PhoneAgentUITests.swift`](./PhoneAgentUITests/PhoneAgentUITests.swift), run `testMain()` using the test button next to the method. This launches the app and starts the XCTest-hosted server it uses to submit prompts.
+4. Enter your OpenAI API key when prompted in the app, then submit a prompt.
+
+### Standalone Simulator bridge
+
+From the repo root, run the [iOS bridge launcher](./.agents/skills/phoneagent/scripts/start_rpc_bridge_local.sh) and select a Simulator at the prompt:
+
+```bash
+./.agents/skills/phoneagent/scripts/start_rpc_bridge_local.sh
+```
+
+The launcher runs `testRPCBridge()` rather than `testMain()`. Keep it running and wait for `PHONEAGENT_RPC_READY` in its output. From a second terminal in the repo root, confirm the bridge responds with a read-only request:
+
+```bash
+./.agents/skills/phoneagent/scripts/rpc.py get-tree
+```
+
+See the [PhoneAgent skill guide](./.agents/skills/phoneagent/SKILL.md#start-the-rpc-bridge) for Codex/OpenClaw, physical-iPhone forwarding, and Android setup.
 
 ### Send RPC calls
 
